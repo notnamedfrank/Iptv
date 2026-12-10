@@ -1,0 +1,43 @@
+name: Build APK
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build
+        run: ./gradlew --no-daemon assembleRelease
+
+      - name: Rename APK
+        run: cp app/build/outputs/apk/release/app-release.apk IPTV.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IPTV-apk
+          path: IPTV.apk
+
+      # Puts the newest APK at a fixed download link:
+      # https://github.com/<owner>/<repo>/releases/tag/latest-build
+      - name: Publish to "latest-build" release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-build
+          name: Latest build
+          prerelease: true
+          files: IPTV.apk
+          body: "Newest APK built from `${{ github.ref_name }}` (${{ github.sha }}). Download IPTV.apk on your phone and open it to install."

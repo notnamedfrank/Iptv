@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- TV body -->
+    <path android:fillColor="#FFFFD54F"
+        android:pathData="M30,38h48a4,4 0 0 1 4,4v28a4,4 0 0 1 -4,4h-48a4,4 0 0 1 -4,-4v-28a4,4 0 0 1 4,-4z" />
+    <!-- screen -->
+    <path android:fillColor="#FF15181E"
+        android:pathData="M32,43h44v26h-44z" />
+    <!-- play triangle -->
+    <path android:fillColor="#FFFFD54F"
+        android:pathData="M49,49l11,7l-11,7z" />
+    <!-- antennas -->
+    <path android:strokeColor="#FFFFD54F" android:strokeWidth="3" android:strokeLineCap="round"
+        android:pathData="M46,30l8,8l8,-8" />
+</vector>
